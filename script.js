@@ -108,4 +108,4 @@ function renderCanvas() {
 	} else if (currentFrame==='Retro') {
 		ctx.strokeStyle='#f3ebd1';
 
-ll2233444
+ll223344455
