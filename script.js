@@ -153,34 +153,47 @@ stickerButtons.forEach(button => {
 
 // Event Listener untuk Frame
 frameButtons.forEach(button => {
+	button.addEventListener('click', () => {
+		currentFrame = button.textContent.trim();
+		renderCanvas();
+	});
+});
+
+//Butang Done dan pergi ke screen 3
+btnEditorDone.addEventListener('click', () => {
+	screenEditor.classList.add('hide');
+	screenFinish.classList.remove('hide');
+});
 
 
+// ==================================================================================
+// 6. SCREEN 3: SIMPAN GAMBAR DAN VALIDATE EMAIL
+// ==================================================================================
+btnSavePng.addEventListener('click', () => {
+	const link = document.createElement('a');
+	link.download = 'my-photobooth.png';
+	link.href = canvas.toDataURL('image/png');
+	link.click();
+});
 
 
-	
+btnSaveJpeg.addEventListener('click', () => {
+	const link = document.createElement('a');
+	link.download = 'my-photobooth.jpg';
+	link.href = canvas.toDataURL('image/jpeg', 0.9);
+	link.click();
+});
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+btnSubmitEmail.addEventListener('click', () => {
+	const email = emailInput.value.trim();
+	if (email === '' || !email.includes('@')) {
+		alert('Please enter a valid email')
+	} else{
+		alert(`Success! Your photo has been sent to ${email}.`);
+		emailInput.value='';
+	}
+});
 
 
 
