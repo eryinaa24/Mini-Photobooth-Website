@@ -107,5 +107,80 @@ function renderCanvas() {
 		ctx.strokeRect(0, 0, canvas.width, canvas.height);
 	} else if (currentFrame==='Retro') {
 		ctx.strokeStyle='#f3ebd1';
+		ctx.lineWidth=36;
+		ctx.strokeRect(0, 0, canvas.width, canvas.height);
+		ctx.strokeStyle = '#5c4338';
+		ctx.lineWidth = 4;	
+		ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+        }
 
-ll2233444556677
+
+	// 3. Guna Sticker
+	if (currentSticker !== '') {
+		ctx.font='60px' Arial';
+		ctx.textAlign = 'right';
+		ctx.fillText(currentSticker, canvas.width - 35, canvas.height - 35);
+	}
+
+	ctx.restore();
+}
+
+
+// Event Listener untuk Filter
+filterButtons.forEach(button => {
+	button.addEventListener('click', () => {
+		currentFilter = button.textContent.trim();
+		renderCanvas();
+	});
+});
+
+
+// Event Listener untuk Sticker
+stickerButtons.forEach(button => {
+	button.addEventListener('click', () => {
+		const text = button.textContent.trim();
+		if (text.includes('Love')) {
+			currentSticker = '💖';
+		 } else if (text.includes('Star')) {
+			currentSticker = '⭐';
+		} else {
+			currentSticker = '';
+		}
+		renderCanvas();
+	});
+});
+
+
+// Event Listener untuk Frame
+frameButtons.forEach(button => {
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
