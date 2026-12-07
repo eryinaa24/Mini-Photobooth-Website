@@ -6,7 +6,7 @@ const screenEditor=document.getElementById('screen-editor');
 const screenFinish=document.getElementById('screen-finish');
 
 const video=document.getElementById('webcam');
-const btnCapture=document.getElementById('btn-captute');
+const btnCapture=document.getElementById('btn-capture');
 
 const canvas=document.getElementById('photo-canvas');
 const ctx=canvas.getContext('2d');
@@ -38,7 +38,7 @@ let currentFrame='none';
 async function startCamera() {
 	try {
 		const stream=await navigator.mediaDevices.getUserMedia({
-			vide: { facingMode: "user" },
+			video: { facingMode: "user" },
 			audio: false
 		});
 		video.srcObject=stream;
@@ -54,7 +54,7 @@ startCamera ();
 // ================================================================================== 
 // 4. FUNGSI TANGKAP GAMBAR 
 // ================================================================================== 
-btCapture.addEventListener('click', () => {
+btnCapture.addEventListener('click', () => {
 	// Tetapkan size canvas ikut resolusi sebenar camera 
 	canvas.width=video.videoWidth || 640;
 	canvas.height=video.videoHeight || 480;
@@ -87,9 +87,9 @@ function renderCanvas() {
 
 	// 1. Guna filter
 	if (currentFilter==='B&W') {
-		ctx.filter='grayscale(100%) contarst(110%)';
+		ctx.filter='grayscale(100%) contrast(110%)';
 	} else if (currentFilter==='Vintage') {
-		ctx.filter='sepia(65%) contarst(95%) brightness(105%)';
+		ctx.filter='sepia(65%) contrast(95%) brightness(105%)';
 	} else if (currentFilter==='K-Style') {
 		ctx.filter='brightness(112%) contrast(92%) saturate(115%)';
 	} else {
@@ -194,6 +194,5 @@ btnSubmitEmail.addEventListener('click', () => {
 		emailInput.value='';
 	}
 });
-
 
 
