@@ -224,7 +224,7 @@ h2 {
 /* 				   SCREEN 3: FINISH & SAVE			       */
 /* ================================================================================== */
 
-.finsih-actions {
+.finish-actions {
 	display: flex;
 	justify-content: center;
 	gap: 12px;
