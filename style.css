@@ -293,3 +293,7 @@ h2 {
 #btn-submit-email: hover{
 	background-color: #d67a88;
 }
+
+.hide{
+	display: none !important;
+}
