@@ -117,7 +117,7 @@ function renderCanvas() {
 
 	// 3. Guna Sticker
 	if (currentSticker !== '') {
-		ctx.font='60px' Arial';
+		ctx.font='60px Arial';
 		ctx.textAlign = 'right';
 		ctx.fillText(currentSticker, canvas.width - 35, canvas.height - 35);
 	}
@@ -194,5 +194,6 @@ btnSubmitEmail.addEventListener('click', () => {
 		emailInput.value='';
 	}
 });
+
 
 
